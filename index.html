@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Анимации — 10 заданий</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>CSS Анимации — 10 заданий</h1>
+    <p>Открой <code>style.css</code> и выполни задания по порядку</p>
+  </header>
+
+
+  <section class="task" id="task1">
+    <div class="task-info">
+      <h2>Задание 1 — Пульсирующая точка</h2>
+      <p>Создай круг, который плавно увеличивается и уменьшается в размере.</p>
+      <ul>
+        <li>Анимация повторяется бесконечно</li>
+        <li>Плавно в обе стороны (туда и обратно)</li>
+      </ul>
+      <p class="hint">Подсказка: <code>@keyframes</code>, <code>transform: scale()</code>, <code>animation-direction: alternate</code></p>
+    </div>
+    <div class="task-demo">
+      <div class="pulse"></div>
+    </div>
+  </section>
+
+  <section class="task" id="task2">
+    <div class="task-info">
+      <h2>Задание 2 — Спиннер</h2>
+      <p>Создай классический прелоадер: круг с рамкой, который постоянно вращается.</p>
+      <ul>
+        <li>Одна сторона рамки прозрачная — эффект дуги</li>
+        <li>Вращение равномерное, без ускорений</li>
+      </ul>
+      <p class="hint">Подсказка: <code>border</code>, <code>border-radius: 50%</code>, <code>rotate()</code>, <code>timing-function: linear</code></p>
+    </div>
+    <div class="task-demo">
+      <div class="spinner"></div>
+    </div>
+  </section>
+
+  <section class="task" id="task3">
+    <div class="task-info">
+      <h2>Задание 3 — Три прыгающих точки</h2>
+      <p>Три точки поочерёдно подпрыгивают — как индикатор печати в мессенджере.</p>
+      <ul>
+        <li>Точки запускаются с задержкой относительно друг друга</li>
+        <li>Анимация плавная и бесконечная</li>
+      </ul>
+      <p class="hint">Подсказка: <code>animation-delay</code>, <code>nth-child()</code>, <code>translateY()</code></p>
+    </div>
+    <div class="task-demo">
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="task" id="task4">
+    <div class="task-info">
+      <h2>Задание 4 — Полоса прогресса</h2>
+      <p>Горизонтальная полоса загрузки заполняется от 0% до 100% и повторяется.</p>
+      <ul>
+        <li>Длительность — 3 секунды</li>
+        <li>Внутри полосы — градиент</li>
+      </ul>
+      <p class="hint">Подсказка: анимируй <code>width</code>, используй <code>linear-gradient</code></p>
+    </div>
+    <div class="task-demo">
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="task" id="task5">
+    <div class="task-info">
+      <h2>Задание 5 — Skeleton Loader</h2>
+      <p>Карточка-скелетон: серые прямоугольники, по которым пробегает светлая полоса.</p>
+      <ul>
+        <li>Макет: круглый аватар слева + три строки текста справа</li>
+        <li>Эффект "shimmer" — полоса пробегает слева направо</li>
+      </ul>
+      <p class="hint">Подсказка: <code>linear-gradient</code> с белым в центре, анимируй <code>background-position</code></p>
+    </div>
+    <div class="task-demo">
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-avatar"></div>
+        <div class="skeleton-lines">
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+          <div class="skeleton skeleton-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="task" id="task6">
+    <div class="task-info">
+      <h2>Задание 6 — Кнопка с эффектом волны</h2>
+      <p>Кнопка с двумя эффектами при наведении.</p>
+      <ul>
+        <li>Плавная смена цвета фона через <code>transition</code></li>
+        <li>Волна — круг расширяется и исчезает через псевдоэлемент <code>::after</code></li>
+      </ul>
+      <p class="hint">Подсказка: <code>overflow: hidden</code>, <code>position: absolute</code>, <code>scale()</code> + <code>opacity</code></p>
+    </div>
+    <div class="task-demo">
+      <button class="btn-wave">Наведи курсор</button>
+    </div>
+  </section>
+
+  <section class="task" id="task7">
+    <div class="task-info">
+      <h2>Задание 7 — Гамбургер → Крестик</h2>
+      <p>Иконка меню из трёх полосок при клике превращается в крестик.</p>
+      <ul>
+        <li>Верхняя и нижняя полоски поворачиваются</li>
+        <li>Средняя полоска исчезает</li>
+        <li>Всё через CSS, без JavaScript</li>
+      </ul>
+      <p class="hint">Подсказка: скрытый <code>input[type="checkbox"]</code> + <code>:checked</code>, <code>transition</code>, <code>rotate()</code></p>
+    </div>
+    <div class="task-demo">
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="task" id="task8">
+    <div class="task-info">
+      <h2>Задание 8 — 3D-переворот карточки</h2>
+      <p>Карточка с двумя сторонами. При наведении — переворачивается по оси Y.</p>
+      <ul>
+        <li>Лицевая и обратная стороны — разные цвета и текст</li>
+        <li>Анимация объёмная, с перспективой</li>
+      </ul>
+      <p class="hint">Подсказка: <code>transform-style: preserve-3d</code>, <code>backface-visibility: hidden</code>, <code>perspective</code>, <code>rotateY()</code></p>
+    </div>
+    <div class="task-demo">
+      <div class="card-wrapper">
+        <div class="card">
+          <div class="card-front">Лицевая сторона<br><small>Наведи курсор</small></div>
+          <div class="card-back">Обратная сторона<br><small>Вот она!</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="task" id="task9">
+    <div class="task-info">
+      <h2>Задание 9 — Бесконечная лента</h2>
+      <p>Горизонтальная лента с тегами, которая бесконечно прокручивается.</p>
+      <ul>
+        <li>Лента бесшовная — без видимых разрывов</li>
+        <li>При наведении — анимация останавливается</li>
+      </ul>
+      <p class="hint">Подсказка: продублируй содержимое дважды, анимируй <code>translateX(0)</code> → <code>translateX(-50%)</code>, <code>animation-play-state: paused</code> при <code>:hover</code></p>
+    </div>
+    <div class="task-demo marquee-demo">
+      <div class="marquee-container">
+        <div class="marquee-track">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+          <span>Git</span><span>Figma</span><span>Node.js</span><span>TypeScript</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+          <span>Git</span><span>Figma</span><span>Node.js</span><span>TypeScript</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="task" id="task10">
+    <div class="task-info">
+      <h2>Задание 10 — Конфетти</h2>
+      <p>10 разноцветных частиц разлетаются из одной точки в разные стороны.</p>
+      <ul>
+        <li>Каждая частица летит по своей траектории</li>
+        <li>Запускаются с небольшой задержкой друг за другом</li>
+        <li>Постепенно исчезают в конце</li>
+        <li><strong>Бонус:</strong> кнопка перезапуска анимации</li>
+      </ul>
+      <p class="hint">Подсказка: <code>nth-child()</code> с разным <code>animation-delay</code> и <code>transform</code>, комбинируй два <code>@keyframes</code> на одном элементе</p>
+    </div>
+    <div class="task-demo">
+      <div class="confetti-container" id="confetti">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+      <button class="btn-restart" onclick="restartConfetti()">Запустить снова</button>
+    </div>
+  </section>
+
+  <script>
+    function restartConfetti() {
+      const el = document.getElementById('confetti');
+      el.classList.remove('active');
+      void el.offsetWidth;
+      el.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

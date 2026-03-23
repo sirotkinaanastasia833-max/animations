@@ -1,0 +1,487 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+header code {
+  background: #e0e0e0;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.task {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-info h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #1a1a2e;
+}
+
+.task-info p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.task-info ul {
+  margin: 8px 0 12px 20px;
+  line-height: 1.8;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #666;
+  background: #f7f7f7;
+  padding: 8px 12px;
+  border-left: 3px solid #6c63ff;
+  border-radius: 0 6px 6px 0;
+}
+
+.hint code {
+  background: #e8e6ff;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  color: #4a3fbf;
+}
+
+.task-demo {
+  flex: 0 0 300px;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f8fc;
+  border-radius: 10px;
+  border: 2px dashed #ddd;
+}
+
+.marquee-demo {
+  overflow: hidden;
+  display: block;
+  padding: 0;
+}
+
+
+/* ==============================================
+   ЗАДАНИЕ 1: Пульсирующая точка
+   Напиши стили для .pulse и @keyframes
+   ============================================== */
+
+.pulse {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ff89ae;
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+  @keyframes pulse {
+    from {
+      width: 50px;
+      height: 50px;
+      background-color: #ff89ae;
+    }
+    to {
+      width: 80px;
+      height: 80px;
+      background-color: #ff89ae;
+    }
+  }
+
+
+/* ==============================================
+   ЗАДАНИЕ 2: Спиннер
+   Напиши стили для .spinner и @keyframes
+   ============================================== */
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 4px solid #a0a0a0;
+  border-top-color: #c3ff63;
+  animation: spin 0.8s linear infinite;
+}
+
+  @keyframes spin {
+    to { transform: rotate(360deg);}
+  }
+
+
+/* ==============================================
+   ЗАДАНИЕ 3: Три прыгающих точки
+   Напиши стили для .dots, .dots span и @keyframes
+   ============================================== */
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dots span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #6cb5d4;
+  animation: bounce 1s ease-in-out infinite alternate;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  50%{
+    transform: translateY(10px);
+  }
+  100%{
+    transform: translateY(0px);
+  }
+}
+
+
+/* ==============================================
+   ЗАДАНИЕ 4: Полоса прогресса
+   Напиши стили для .progress-bar, .progress-fill и @keyframes
+   ============================================== */
+
+.progress-bar {
+  width: 250px;
+  height: 30px;
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #97addd, #74f496);
+  border-radius: 20px;
+  animation: progress 3s ease-in-out infinite;
+}
+
+@keyframes progress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+
+/* ==============================================
+   ЗАДАНИЕ 5: Skeleton Loader
+   Напиши стили для .skeleton-card, .skeleton и @keyframes
+   ============================================== */
+
+.skeleton-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  width: 15px;
+  margin: 50px auto;
+}
+
+.skeleton {
+  background-color: #e0e0e0;
+  position: relative;
+  background: linear-gradient(90deg, #e0e0e0 0%, #f5f5f5 50%, #e0e0e0 100%);
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  animation: shimmer 2s linear infinite;
+}
+
+.skeleton-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50px;
+}
+
+.skeleton-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-line {
+  height: 14px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+@keyframes shimmer {
+  0%{background-position: -200px 0;}
+  100%{background-position: 200px 0;}
+}
+
+
+/* ==============================================
+   ЗАДАНИЕ 6: Кнопка с волной
+   Напиши стили для .btn-wave и .btn-wave::after
+   ============================================== */
+
+.btn-wave {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 32px;
+  background: #ae407d;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.35s ease;
+}
+
+.btn-wave:hover {
+  background: #2a6d8f;
+}
+
+.btn-wave::after {
+  content: '';
+  background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+  pointer-events: none;
+}
+
+.btn-wave:hover::after {
+  transform: translate(-50%, -50%) scale(20);
+  opacity: 0.6;
+}
+
+  @keyframes ripple {
+    0% {
+    width: 0;
+    height: 0;
+    opacity: 0.8;
+    }
+    100% {
+      width: 400px;
+      height: 400px;
+      opacity: 0;
+    }
+  }
+
+
+/* ==============================================
+   ЗАДАНИЕ 7: Гамбургер → Крестик
+   Напиши стили для .hamburger, .hamburger span и состояния :checked
+   ============================================== */
+
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  width: 40px;
+  height: 30px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 4px;
+  background: #2c3e66;
+  border-radius: 4px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Состояние когда чекбокс отмечен */
+.menu-toggle:checked + .hamburger span:nth-child(1) {
+  transform: translateY(13px) rotate(45deg);
+}
+
+.menu-toggle:checked + .hamburger span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menu-toggle:checked + .hamburger span:nth-child(3) {
+  transform: translateY(-13px) rotate(-45deg);
+}
+
+
+/* ==============================================
+   ЗАДАНИЕ 8: 3D-переворот карточки
+   Напиши стили для .card-wrapper, .card, .card-front, .card-back
+   ============================================== */
+
+.card-wrapper {
+  perspective: 300px;
+  width: 100px;
+  height: 200px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+  cursor: pointer;
+}
+
+.card-wrapper:hover .card {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.card-front {
+  background: #4c6cb1;
+  color: white;
+}
+
+.card-back {
+  background: #91edff;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+
+/* ==============================================
+   ЗАДАНИЕ 9: Бесконечная лента
+   Напиши стили для .marquee-container, .marquee-track и @keyframes
+   ============================================== */
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 20px;
+  width: fit-content;
+  animation: marquee 10s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused; 
+}
+
+.marquee-track span {
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ==============================================
+   ЗАДАНИЕ 10: Конфетти
+   Напиши стили для .confetti-container, .particle и @keyframes
+   ============================================== */
+
+.confetti-container {
+  position: relative;
+}
+
+.particle {
+  /* position: absolute */
+  /* Каждая частица — своя анимация через nth-child */
+}
+
+.particle:nth-child(1)  { }
+.particle:nth-child(2)  { }
+.particle:nth-child(3)  { }
+.particle:nth-child(4)  { }
+.particle:nth-child(5)  { }
+.particle:nth-child(6)  { }
+.particle:nth-child(7)  { }
+.particle:nth-child(8)  { }
+.particle:nth-child(9)  { }
+.particle:nth-child(10) { }
+
+/* @keyframes fly — движение частицы */
+/* @keyframes fade — исчезновение opacity от 1 до 0 */
+
+.confetti-container.active .particle {
+  /* Запускай анимацию только при наличии класса .active */
+}
+
+.btn-restart {
+  margin-top: 12px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #6c63ff;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-restart:hover {
+  background: #574fd6;
+}
